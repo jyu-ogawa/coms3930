@@ -22,3 +22,37 @@ toggleButton.addEventListener('click', () => {
 function updateButtonText(theme) {
     toggleButton.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
 }
+
+
+// slideshow gallery mod4
+
+let slideIndex = 1;
+const slides = document.querySelectorAll(".slide-container .slide");
+const thumbnails = document.querySelectorAll(".slide-container .demo");
+
+if (slides.length > 0) {
+  showSlides(slideIndex);
+}
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  if (slides.length === 0) return;
+
+  slideIndex = ((n - 1 + slides.length) % slides.length) + 1;
+
+  slides.forEach((slide, index) => {
+    slide.style.display = index === slideIndex - 1 ? "block" : "none";
+  });
+  thumbnails.forEach((thumbnail, index) => {
+    thumbnail.classList.toggle("active", index === slideIndex - 1);
+  });
+}
