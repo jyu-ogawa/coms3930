@@ -142,7 +142,51 @@ Serial.println(rawQuestion);
 Serial.println(question);
 Serial.println(answer);</code></pre>
 
-                        <p> HELLO TEST TEST DEBUGGIGM???</p>
+                        <p>Another obstacle I faced and that I had hoped there was a library fix to it was regarding wrapping the text displayed. Because the questions from the API are of variable sizes, at first I used <code>tft.setTextWrap()</code>, but it was splitting words/didn’t follow grammar rules. I prompted Gemini-Auto for how to wrap around text without breaking words hoping again to be oriented to a library and apparently the implementation has to be done “manually” by checking the “ ” in the String, splitting the text into substrings, calculate how much screen the word takes in the X-axis, and it is more than the space available, change the Y-axis value to create a new line. Since this made me implement a function to handle text formatting, I decided to further increment it by adding indentation to text, so it would have some margins from the screen edge.</p>
+
+                        <pre><code>void drawIndentedText(TFT_eSPI &amp;display, String text, int startX, int startY, int maxWidth, int indentX, int lineHeight) {
+  int currentX = startX;
+  int currentY = startY;
+  
+  // Split the string into individual words using spaces as delimiters
+  int startIndex = 0;
+  int spaceIndex = text.indexOf(' ');
+
+  while (spaceIndex != -1) {
+    String word = text.substring(startIndex, spaceIndex + 1); // include trailing space
+    int wordWidth = display.textWidth(word);
+
+    // Check if the word exceeds the right margin boundary
+    if (currentX + wordWidth &gt; startX + maxWidth) {
+      currentY += lineHeight;
+      currentX = startX + indentX; // Apply left padding/indent on wrap
+    }
+
+    display.setCursor(currentX, currentY);
+    display.print(word);
+
+    currentX += wordWidth;
+    startIndex = spaceIndex + 1;
+    spaceIndex = text.indexOf(' ', startIndex);
+  }
+
+  // Handle the last remaining word
+  if (startIndex &lt; text.length()) {
+    String lastWord = text.substring(startIndex);
+    int wordWidth = display.textWidth(lastWord);
+
+    if (currentX + wordWidth &gt; startX + maxWidth) {
+      currentY += lineHeight;
+      currentX = startX + indentX;
+    }
+
+    display.setCursor(currentX, currentY);
+    display.print(lastWord);
+  }
+}</code></pre>
+
+                        <p>Reflecting on the carryover learnings from past modules, the timer for 1min was similar to other <code>last{Action}Time</code> variables implemented in the past modules. Interestingly, I did not have to rely on a sprite buffer, like needed for module 1 and module 4, since the information displayed to the screen is not constantly updating and does not cause screen flicker.</p>
+
                         <p>The code is available here: <a href="https://github.com/jyu-ogawa/coms3930-module-4" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
 
                         <h2>References</h2>
