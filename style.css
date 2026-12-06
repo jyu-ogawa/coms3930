@@ -2,7 +2,8 @@
 :root {
   --primary-color: #99ccff ;
   --caption-color: #666;
-  --highlight-color: rgb(169, 212, 255); 
+  --highlight-color: rgb(169, 212, 255);
+  --accent-color: #0A2443;
   --font-family: monospace;
   --body-font-family: times new roman, sans-serif;
   --primary-padding: 10px;
@@ -22,7 +23,8 @@ html {
 [data-theme="dark"] {
   --primary-color: #99ccff ;
   --caption-color: #a0a0a0;
-  --highlight-color: #6692be ; 
+  --highlight-color: #6692be;
+  --accent-color: #ffffff; /* just the opposite of the bg*/
   --bg-colour: #0A2443;
   --text-colour: #e0e0e0;
   --pane-bg: #0A2443;
@@ -238,7 +240,7 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   width: auto;
   padding: 15px;
   margin: 0;
-  color: white;
+  color: var(--accent-color);
   font-weight: bold;
   font-size: 20px;
   border-radius: 0 3px 3px 0;

@@ -26,9 +26,21 @@
             <main>
                 <section>
                     <article class="module-project">
-                        <h2>Tangible Notification System</h2>  
+                        <h2>Tangible Notification System</h2>
+                        <p>The goal for Module 4 was to connect to a web service to retrieve information and make it tangible using a servo motor connected to the ESP32, in conjunction with the built-in-display of the microcontroller. Additionally, a new feature of this module is the usage of 3D printing; employed to create a custom servo horn and enclosure for the project.</p>
 
-                        <div class ="slide-container">
+                        <p>In preparation, we explored in Lab 5 how to connect to Web APIs. From this assignment, I explored the spreadsheet with public APIs that was given to us and browsed it for inspiration. The final design chosen was inspired by the book I’m currently reading, <em>The Housekeeper and the Professor</em> by Yoko Ogawa (not related to me as far as I know…) and aims to bring some amusement/joy through math as in the story.</p>
+
+                        <h2>Design Process</h2>
+                        <p>Initially, I was basing my ideas off of the listed public APIs I could find in the spreadsheet and that I knew of. It led me to propose making a rain checker through connecting to a weather API, with the servo motor activating a custom umbrella horn to signify to the user to prepare for rain before leaving their home. In addition to starting off with a determined API, I was inspired by my constant habit of checking the weather app on my phone (that unfortunately often leads to scrolling…) and by friends’ opposite habit of never checking, which leaves them with soaked clothes.</p>
+
+                        <p>However, I decided to pivot away from this more utilitarian project and push myself to experiment with other experiences, especially since my module 2 project was already practical. The repeated presence of “numbers” in my life recently, both due to my classes and the referred book, was in my mind and I thought the servo motor circular motion could be explored for a number wheel, which comes up in computer systems for binary numbers’ representations. Although I found a compatible API (<a href="https://networkcalc.com/api/docs/binary-converter/" target="_blank" rel="noopener noreferrer">https://networkcalc.com/api/docs/binary-converter/</a>) for binary conversion that I was excited to explore, I realised that the servo motor movement was limited and could not fully explore the circular motion of these wheels (for instance, to detect overflow).</p>
+
+                        <p>Wondering what to make, I realised that a program that could fetch trivia about numbers from an API would be similar to the spontaneity in which the professor from the novel also shares information about numbers. A math genius who suffers from short-term memory after an accident, he finds comfort in numbers and knows an astounding amount of facts about them, which he shares with the other two main characters–the housekeeper and her son, Root—who also start to find comfort and amusement through numbers. Unfortunately, while searching for an API with such functionality, the one that matched exactly my desires was down and not working anymore. In order to work with the alternative API available, I had to modify my project from a more informational experience (being told a fact about a number, provided by the API) to a quiz-style in which the user is prompted for an answer to the trivia question obtained from the API response.</p>
+
+                        <p>Furthermore, I reflected on how to employ the servo motor. My first idea was to make it translate the time between each response (to emulate the short-term memory timing of the professor) into a physical countdown. Yet, I realised that the assignment’s expectation was to have the servo motor be controlled based on the data from the API. I decided to have the servo motor be used to indicate whether the API response’s answer was true or false (not if the user was correct or not) as an additional confirmation of what is the expected answer, which was quite helpful because during the showcase people would sometimes not click what they thought they did.</p>
+
+                         <div class ="slide-container">
                             <div class="slide-stage">
                                 <div class="slide">
                                     <img src="images/module-4/transparent_mod4/1.png" class="slide-image">
@@ -66,6 +78,32 @@
                                 </div>
                             </div>
                         </div>
+
+                        <h2>Implementation</h2>
+                        <p>The hardware used:</p>
+                        <ul>
+                            <li>ESP32;</li>
+                            <li>Servo Motor (SG90 microservo);</li>
+                            <li>Jumper Wires;</li>
+                            <li>Electric/Isolating tape;</li>
+                        </ul>
+
+                        <p>The software:</p>
+                        <ul>
+                            <li>Fetches information from <a href="https://opentdb.com/api.php?amount=1&amp;category=19&amp;type=boolean" target="_blank" rel="noopener noreferrer">https://opentdb.com/api.php?amount=1&amp;category=19&amp;type=boolean</a> by connecting the ESP32 to WiFi and fetching data;</li>
+                            <li>Controls the servo motor based on the API’s “answer;”</li>
+                            <li>Display the API’s question and user’s result in the built-in-display</li>
+                        </ul>
+
+                        <p>My tasks related to fabrication:</p>
+                        <ul>
+                            <li>Design in OnShape and 3D print a custom servo horn in the shape of a square root (reference to the son’s nickname, Root, which does literally come from the top of his head being flat and looking like the symbol to the professor);</li>
+                            <li>3D print a stand that can hold both the servo motor and your ESP32, which was provided by the instructor;</li>
+                            <li>Create a textile enclosure for the stand based on the professor’s suit, which has many notes stuck to it to compensate for the memory loss.</li>
+                        </ul>
+
+                        <h2>Code Implementation and Challenges</h2>
+        
 
                         <p>The code is available here: <a href="https://github.com/jyu-ogawa/coms3930-module-4" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
 
