@@ -200,9 +200,18 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   position: relative;
 }
 
+.slide-stage {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto;
+}
+
 /* Hide the images by default */
 .slide {
   display: none;
+  grid-area: 1 / 1;
 }
 
 .slide-image {
@@ -211,7 +220,7 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   max-height: 60vh;
   width: auto;
   height: auto;
-  margin: var(--primary-padding) auto;
+  margin: 0;
 }
 
 /* Add a pointer when hovering over the thumbnail images */
@@ -224,10 +233,11 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
 .next {
   cursor: pointer;
   position: absolute;
-  top: 40%;
+  top: 50%;
+  transform: translateY(-50%);
   width: auto;
-  padding: 200px;
-  margin-top: -50px;
+  padding: 15px;
+  margin: 0;
   color: white;
   font-weight: bold;
   font-size: 20px;
@@ -236,9 +246,12 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   -webkit-user-select: none;
 }
 
-/* Position the "next button" to the right */
+.prev {
+  left: 8px;
+}
+
 .next {
-  right: 0;
+  right: 8px;
   border-radius: 3px 0 0 3px;
 }
 
