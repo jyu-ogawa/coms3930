@@ -99,12 +99,48 @@
                         <ul>
                             <li>Design in OnShape and 3D print a custom servo horn in the shape of a square root (reference to the son’s nickname, Root, which does literally come from the top of his head being flat and looking like the symbol to the professor);</li>
                             <li>3D print a stand that can hold both the servo motor and your ESP32, which was provided by the instructor;</li>
-                            <li>Create a textile enclosure for the stand based on the professor’s suit, which has many notes stuck to it to compensate for the memory loss.</li>
+                            <li>Create a textile enclosure for the stand based on the professor’s suit, which has many notes stuck to it to compensate for the memory loss (see still from the movie adaptation below).</li>
                         </ul>
-
+                        <img src="images/module-4/prof_movie_still.jpg" class="image_size" alt="The Professor and his suit in the movie adaptation of the book.">
+                        <img src="images/module-4/sqrt_servo.png" class="image_size" alt="The custom servo horn in the shape of a square root.">
+                        
                         <h2>Code Implementation and Challenges</h2>
-        
+                        <p>In order to connect to the chosen web API, I decided to start off from the program used in Lab 5. One of the struggles I faced in this module 4 was figuring out what I should change and what I could keep in order to adapt it to my situation. For instance, to implement the core functionality of the project, connecting to the API, I had to consider that I actually needed only a GET request and not a POST nor did I have to <code>http.addHeader()</code>. Additionally, something that was discussed during Lab 5 and I thought it would be better to use is HTTPS functions:</p>
 
+                        <pre><code>WiFiClientSecure secureClient;
+secureClient.setInsecure(); 
+
+HTTPClient http;
+String url = "https://opentdb.com/api.php?amount=1&amp;category=19&amp;type=boolean";
+
+http.begin(secureClient, url);
+int httpResponseCode = http.GET();</code></pre>
+
+                        <p>Another challenge was making the displayed text be readable. The <code>rawQuestion</code> had strange portions of characters that made the text be unreadable, which is why I added some <code>Serial.println()</code> debugging statements. </p>
+                        <pre><code>// Decode special chars from html encoding of API
+String decodeHtml(String str) {
+  str.replace("&amp;#039;", "'");
+  str.replace("&amp;quot;", "\"");
+  str.replace("&amp;amp;", "&");
+  str.replace("&amp;lt;", "&lt;");
+  str.replace("&amp;gt;", "&gt;");
+  str.replace("&amp;deg;", "°");
+  str.replace("&amp;ocirc;", "ô");
+  return str;
+}</code></pre>
+                        <p>Upon looking into it, I found out that it was using html encoding. To display it correctly, I asked Gemini-Auto what would be the most efficient way to decode it since I imagined that there would be a function/library for this, which I didn’t know about and it would be more efficient to prompt it rather than traditionally search for it. However, apparently there is no pre-implementation to decode it that was more straightforward than just writing a function to replace the encoded String with its corresponding character, so <code>decodeHtml(String str)</code> serves this purpose.</p>
+
+                        <pre><code>// to check what is the raw response
+String rawQuestion = results[0]["question"];
+String answer = results[0]["correct_answer"];
+
+// format to mostly remove html issues 
+String question = decodeHtml(rawQuestion);
+
+// debugging prints 
+Serial.println(rawQuestion);
+Serial.println(question);
+Serial.println(answer);</code></pre>
                         <p>The code is available here: <a href="https://github.com/jyu-ogawa/coms3930-module-4" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
 
                         <h2>References</h2>

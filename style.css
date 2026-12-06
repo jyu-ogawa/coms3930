@@ -190,6 +190,62 @@ nav{
   height: auto;
 }
 
+@media (min-width: 768px) {
+  p{
+    max-width: 750px;
+  }
+
+  li{
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    margin: 8px;
+    overflow: auto;
+  }
+
+  .split-screen {
+    display: block;
+    height: auto;
+    overflow: visible; 
+  }
+
+  .document-pane {
+    padding: 0px;
+    overflow: visible;
+  }
+
+  /* Hide right pane for mobile view */
+  .right-pane {
+    display: none;
+  }
+
+  h1{
+    font-size: 3em;
+  }
+
+  nav {
+    font-size: 0.8em;
+  }
+
+  button {
+    font-size: 0.8em;
+  }
+}
+
+  @media (max-width: 400px){
+  .module_video {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .image_size {
+    max-width: 100%;
+    height: auto;
+  }
+}
 
 /* Slideshow container formatting 
 based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
@@ -200,6 +256,7 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
 /* Position the image container (needed to position the left and right arrows) */
 .slide-container {
   position: relative;
+  margin-bottom: 10dvh;
 }
 
 .slide-stage {
@@ -280,61 +337,4 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
   width: 20%;
   padding: 0px;
 }
-/* Slideshow container formatting END*/
-
-@media (min-width: 768px) {
-  p{
-    max-width: 750px;
-  }
-
-  li{
-    max-width: 700px;
-  }
-}
-
-@media (max-width: 767px) {
-  body {
-    margin: 8px;
-    overflow: auto;
-  }
-
-  .split-screen {
-    display: block;
-    height: auto;
-    overflow: visible; 
-  }
-
-  .document-pane {
-    padding: 0px;
-    overflow: visible;
-  }
-
-  /* Hide right pane for mobile view */
-  .right-pane {
-    display: none;
-  }
-
-  h1{
-    font-size: 3em;
-  }
-
-  nav {
-    font-size: 0.8em;
-  }
-
-  button {
-    font-size: 0.8em;
-  }
-}
-
-  @media (max-width: 400px){
-  .module_video {
-    max-width: 100%;
-    height: auto;
-  }
-  
-  .image_size {
-    max-width: 100%;
-    height: auto;
-  }
-}
+/* Slideshow container formatting END
