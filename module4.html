@@ -107,8 +107,14 @@
                             <li>Create a textile enclosure for the stand based on the professor’s suit, which has many notes stuck to it to compensate for the memory loss (see still from the movie adaptation below).</li>
                         </ul>
                         <img src="images/module-4/prof_movie_still.jpg" class="image_size" alt="The Professor and his suit in the movie adaptation of the book.">
+                        <div class="image_caption">
+                            <p>The Professor and his suit in the movie adaptation of the book.</p>
+                        </div>
                         <img src="images/module-4/sqrt_servo.png" class="image_size" alt="The custom servo horn in the shape of a square root.">
-                        
+                        <div class="image_caption">
+                            <p>The custom servo horn shaped like a square root.</p>
+                        </div>
+
                         <h2>Code Implementation and Challenges</h2>
                         <p>In order to connect to the chosen web API, I decided to start off from the program used in Lab 5. One of the struggles I faced in this module 4 was figuring out what I should change and what I could keep in order to adapt it to my situation. For instance, to implement the core functionality of the project, connecting to the API, I had to consider that I actually needed only a GET request and not a POST nor did I have to <code>http.addHeader()</code>. Additionally, something that was discussed during Lab 5 and I thought it would be better to use is HTTPS functions:</p>
 
@@ -191,6 +197,13 @@ Serial.println(answer);</code></pre>
 }</code></pre>
 
                         <p>Reflecting on the carryover learnings from past modules, the timer for 1min was similar to other <code>last{Action}Time</code> variables implemented in the past modules. Interestingly, I did not have to rely on a sprite buffer, like needed for module 1 and module 4, since the information displayed to the screen is not constantly updating and does not cause screen flicker.</p>
+                        
+                        <video class="module_video" width="800" height="450" controls preload="metadata">
+                        <source src="videos/mod4/mod4_device.mov" type="video/mp4">
+                        </video>
+                        <div class = "image_caption">
+                            <p>Showcase Video</p>
+                        </div>
 
                         <p>The code is available here: <a href="https://github.com/jyu-ogawa/coms3930-module-4" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
 
