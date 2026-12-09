@@ -230,6 +230,10 @@ nav{
     font-size: 3em;
   }
 
+  p { 
+    font-size: 1em; /* fix the mobile font size that was bothering me for being too big */
+  }
+
   nav {
     font-size: 0.8em;
   }
