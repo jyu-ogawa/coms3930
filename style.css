@@ -249,7 +249,13 @@ nav{
     max-width: 100%;
     height: auto;
   }
+
+  .image_size_big {
+    max-width: 100%;
+    height: auto;
+  }
 }
+
 
 /* Slideshow container formatting 
 based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
