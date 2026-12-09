@@ -147,11 +147,13 @@ String decodeHtml(String str) {
                         <p>Upon looking into it, I found out that it was using html encoding. To display it correctly, I asked Gemini-Auto what would be the most efficient way to decode it since I imagined that there would be a function/library for this, which I didn’t know about and it would be more efficient to prompt it rather than traditionally search for it. However, apparently there is no pre-implementation to decode it that was more straightforward than just writing a function to replace the encoded String with its corresponding character, so <code>decodeHtml(String str)</code> serves this purpose and the addressed chars were the ones I noticed appeared most frequently in the questions.</p>
 
                         <pre><code>// to check what is the raw response
-String rawQuestion = results[0]["question"];
-String answer = results[0]["correct_answer"];
+JSONVar results = responseJSON["results"];
+const char* rawQuestion = (const char*) results[0]["question"];
+const char* answer = (const char*) results[0]["correct_answer"];
 
 // format to mostly remove html issues 
-String question = decodeHtml(rawQuestion);
+String question = decodeHtml(String(rawQuestion));
+currentCorrectAnswer = String(answer);
 
 // debugging prints 
 Serial.println(rawQuestion);
