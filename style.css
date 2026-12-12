@@ -5,7 +5,7 @@
   --highlight-color: rgb(169, 212, 255);
   --accent-color: #0A2443;
   --font-family: monospace;
-  --body-font-family: times new roman, sans-serif;
+  --body-font-family: Garamond, times new roman, sans-serif;
   --primary-padding: 10px;
   --secondary-padding: 5px;
 
@@ -36,6 +36,7 @@ body {
   overflow: auto;
   background-color: var(--bg-colour);
   color: var(--text-colour);
+  padding-left: 2rem;
 }
 
 /* Split screen layout */
