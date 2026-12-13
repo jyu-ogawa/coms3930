@@ -32,18 +32,19 @@ html {
 
 body {
   font-family: var(--font-family);
-  margin: 0px;
+  /* margin: 0px; */
   overflow: auto;
   background-color: var(--bg-colour);
   color: var(--text-colour);
-  padding-left: 2rem;
+  /* padding-left: 2rem; */
+  margin: 0 2rem 0 2rem;
 }
 
 /* Split screen layout */
 .split-screen {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  height: 80dvh; /* Adjust the height of the split screen as needed -- 80% because 100% was causing issues with the header*/
+  height: 75dvh; /* Adjust the height of the split screen as needed -- 80% because 100% was causing issues with the header*/
   overflow: hidden;
 }
 
@@ -62,6 +63,7 @@ body {
     min-width: 0;
     min-height: 0;
     overflow: hidden;
+    padding-right: 10px;
   }
 
 /* headings */
@@ -107,7 +109,7 @@ a:hover {
 }
 
 nav{
-  padding: 20px 20px 0px 20px ;
+  padding: 20px 20px 30px 20px ;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -183,10 +185,11 @@ nav{
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
-  width: 100%;
+  /* width: 100%; */
   height: 100%;
   max-width: 100%;
   object-fit: contain;
+  margin: 30px 0px 0px 20px;
 }
 
 .module_video {
@@ -197,11 +200,15 @@ nav{
 
 @media (min-width: 768px) {
   p{
-    max-width: 750px;
+    max-width: 800px;
   }
 
   li{
     max-width: 700px;
+  }
+
+  .image_size_big {
+    max-width: 90%;
   }
 }
 
@@ -244,7 +251,7 @@ nav{
   }
 }
 
-  @media (max-width: 400px){
+  @media (max-width: 440px){
   .module_video {
     max-width: 100%;
     height: auto;
@@ -258,6 +265,10 @@ nav{
   .image_size_big {
     max-width: 100%;
     height: auto;
+  }
+
+  .nav-modules {
+    display: none;
   }
 }
 
