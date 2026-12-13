@@ -56,3 +56,33 @@ function showSlides(n) {
     thumbnail.classList.toggle("active", index === slideIndex - 1);
   });
 }
+
+// header compact on scroll
+
+const header = document.querySelector("header");
+const documentPane = document.querySelector(".document-pane");
+let lastScrollPosition = 0;
+
+function updateHeader(scrollPosition) {
+    const delta = scrollPosition - lastScrollPosition;
+
+    if (scrollPosition <= 12) {
+        header.classList.remove("is-compact");
+    } else if (delta > 3) {
+        header.classList.add("is-compact");
+    } else if (delta < -3) {
+        header.classList.remove("is-compact");
+    }
+
+    lastScrollPosition = scrollPosition;
+}
+
+documentPane.addEventListener("scroll", () => updateHeader(documentPane.scrollTop), { passive: true });
+window.addEventListener("scroll", () => updateHeader(window.scrollY), { passive: true });
+
+document.querySelector(".nav-title").addEventListener("click", (event) => {
+    event.preventDefault();
+    documentPane.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    header.classList.remove("is-compact");
+});

@@ -38,6 +38,71 @@ body {
   color: var(--text-colour);
   /* padding-left: 2rem; */
   margin: 0 2rem 0 2rem;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  transition: box-shadow 240ms ease;
+}
+
+nav{
+  /* padding: 20px 20px 30px 20px ; */
+  padding: 20px 20px 30px;
+  min-height: 66px;
+  transition: min-height 320ms ease, padding 320ms ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-modules { /* so that the modules are grouped tgt on the top right */
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-title {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 320ms ease;
+}
+
+header.is-compact nav {
+  min-height: 66px;
+  padding: 20px 0 30px 0;
+}
+
+header.is-compact .nav-title {
+  width: clamp(180px, 128vw, 294px);
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+header.is-compact h1 {
+  max-height: 0;
+  padding-top: 0;
+  margin-bottom: 0;
+  opacity:0;
+  transform: translateY(-24px);
 }
 
 /* Split screen layout */
@@ -46,6 +111,9 @@ body {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   height: 75dvh; /* Adjust the height of the split screen as needed -- 80% because 100% was causing issues with the header*/
   overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  height: auto;
 }
 
   /* Left pane */
@@ -55,24 +123,40 @@ body {
     min-width: 0;
     padding-bottom: 8dvh;
     background-color: var(--pane-bg);
+    min-height: 0;
   }
 
+
   .right-pane {
+    position: fixed;
+    top: 20dvh; /* below the compact nav; adjust to the position you want */
+    right: 2rem;
+    width: calc((100vw - 4rem) / 3);
+    height: 75dvh;
     display: flex;
     flex-direction: column;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
     padding-right: 10px;
+    align-self: start;
+    height: 100%;
+    max-height: 75dvh;
   }
 
 /* headings */
 h1{
+  line-height: normal;
+  font-size: 4rem;
+  line-height: normal;
+  padding: 20px 0 0 var(--primary-padding);
+  margin: 0 0 20px;
+  opacity: 1;
+  transform: translateY(0);
+  /* check the timing of the transition later */
+  transition: max-height 500ms ease, padding 320ms ease, margin 320ms ease, opacity 10ms ease,
+  color 180ms ease, transform 500ms ease;
   color: var(--primary-color);
-  font-size: 4em;
-  padding-left: var(--primary-padding);
-  margin-top: 20px;
-  margin-bottom: 20px;
 }
 
 h2{
@@ -102,24 +186,13 @@ pre {
 
 a{
   color: var(--primary-color);
+  text-decoration: none;
 }
 
 a:hover {
   text-decoration: underline;
 }
 
-nav{
-  padding: 20px 20px 30px 20px ;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-modules { /* so that the modules are grouped tgt on the top right */
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
 
 .current_page {
   text-decoration: underline;
@@ -214,7 +287,8 @@ nav{
 
 @media (max-width: 767px) {
   body {
-    margin: 8px;
+    height: auto;
+    display: block;
     overflow: auto;
   }
 
@@ -234,8 +308,25 @@ nav{
     display: none;
   }
 
+  /* header {
+    position: sticky;
+    top: 0;
+  } */
+
   h1{
-    font-size: 3em;
+    font-size: clamp(30px, 8vw, 48px);
+  }
+
+  .nav-title {
+    position: absolute;
+    left: 50%;
+    text-align: center;
+    transform: translateX(-50%, 12px);
+  }
+
+  header.is-compact .nav-title {
+    width: min(52vw, 294px);
+    transform: translateX(-50%, 0); 
   }
 
   p { 
@@ -311,6 +402,22 @@ based on https://www.w3schools.com/howto/howto_js_slideshow_gallery.asp */
 /* Add a pointer when hovering over the thumbnail images */
 .cursor {
   cursor: pointer;
+}
+
+/* I think it's cuter without the opacity effect */
+/* .demo {
+  opacity: 0.6;
+  transition: opacity 180ms ease;
+}
+
+.demo:hover, .demo.active {
+  opacity: 1;
+} */
+
+.column {
+  float: left;
+  width: 20%;
+  padding: 0px;
 }
 
 /* Next & previous buttons */
