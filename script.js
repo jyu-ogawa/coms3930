@@ -61,20 +61,14 @@ function showSlides(n) {
 
 const header = document.querySelector("header");
 const documentPane = document.querySelector(".document-pane");
-let lastScrollPosition = 0;
 
 function updateHeader(scrollPosition) {
-    const delta = scrollPosition - lastScrollPosition;
 
     if (scrollPosition <= 12) {
         header.classList.remove("is-compact");
-    } else if (delta > 3) {
+    } else {
         header.classList.add("is-compact");
-    } else if (delta < -3) {
-        header.classList.remove("is-compact");
-    }
-
-    lastScrollPosition = scrollPosition;
+    } 
 }
 
 documentPane.addEventListener("scroll", () => updateHeader(documentPane.scrollTop), { passive: true });
