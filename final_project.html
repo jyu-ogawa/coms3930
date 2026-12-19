@@ -32,9 +32,73 @@
             <main>
                 <section>
                     <article class="module-project">
-                        <p>This project demonstrates </p>
+                        <p>For the Final Project of Creative Embedded Systems, my partner from Module 3 and I decided to work together to continue that project. We chose the ultrasonic sensor as our novel component to add another dimensionality to our Taiko-no-Tatsujin inspired game.</p>
 
-                        <video class="module_video" width="400" controls loop preload="metadata">
+                        <p>Our initial proposal was for the ultrasonic sensor to match the player’s hand distance to a discrete range of music notes. By having more than one player, multiple notes can be played at once and they create a melody. For the case of two players (the implemented scenario), one ESP32 board would sense the distance and send that information to the other board, which is also receiving data from its unique ultrasonic sensor and, additionally, communicating with a computer to leverage Processing in order to have the sound.</p>
+
+                        <img src="images/final-project/nobg_device1.png" class="image_size_big" alt="Device Front">
+
+                        <p>As we iterated and created our Final Project, we ended up shifting our device from an extension of Module 3 to a more independent concept, with some references and common elements. Our devices' sensor implementation remained the same at its core, but we changed from having it be a rhythm game to it being a more free exploration of motion and sound.</p>
+
+                        <img src="images/final-project/enclosure-front.png" class="image_size" alt="Enclosure Front">
+                        <div class="image_caption">
+                            <p>Front view of the enclosure model</p>
+                        </div>
+
+                        <h2>Design Process</h2>
+                        <p>For the custom enclosure (a requirement for the final project), we drew inspiration from arcade machines, since the initial concept extended our collaborative rhythm game. We kept them as a visual reference as a nod to Taiko-no-Tatsujin (see Don-chan’s face). The 3D enclosure was modelled by Akito, who also handled the initial ultrasonic sensor setup and distance calculation. For further details on the process behind the enclosure, read his documentation: <a href="https://akitoyamauchi.com/courses/creative-embedded-systems/final-project/" target="_blank" rel="noopener noreferrer">https://akitoyamauchi.com/courses/creative-embedded-systems/final-project/</a></p>
+
+                        <img src="images/final-project/3d_printing.JPG" class="image_size_big" alt="3D Printing Process">
+                        <div class="image_caption">
+                            <p>3D printing of the enclosure</p>
+                        </div>
+
+                        <p>The colours matched to each note were chosen through browsing the available colors in <code>TFT_eSPI.h</code> and discussions between the pair for the “vibes” of each note. We settled on the maximum distance based on testing the ultrasonic sensor, both on accuracy and user experience. From the determined available range, we knew that we wanted at least an octave and some extra notes on both sides, so we tested how much range would be required for each note to still be reasonably distinguished and settled upon 12 notes in total, with the fourth octave included in its entirety (G3 to D5).</p>
+
+                        <img src="images/final-project/breadboard.jpg" class="image_size" alt="Breadboard Setup">
+                        <div class="image_caption">
+                            <p>Breadboard test for ultrasonic sensor</p>
+                        </div>
+
+                        <h2>Code Implementation</h2>
+                        <p>For the Arduino code, each board has its own script depending on its role (host or sender). I started by writing a program for only one ESP32, in order to configure the note mapping and display before moving on to implementing communication through ESP-NOW. </p>
+
+                        <img src="images/final-project/final_project_bb.png" class="image_size" alt="Final Project Breadboard Setup">
+                        <div class="image_caption">
+                            <p>Final project breadboard setup from Fritzing</p>
+                        </div>
+                            
+                        <p>There is a <code>Note</code> struct that characterises each of the notes based on the discrete distance range, the label for displaying through TFT, the labelling for serial communication, and the matching text colour:</p>
+
+                        <pre><code>struct Note {
+  int maxDistance;      
+  const char* tftLabel;
+  const char* serialLabel;
+  uint16_t colour;
+};</code></pre>
+
+                        <p>The mapping was done through the array <code>NOTES[]</code>, composed of <code>Note</code> elements, which is used in the function <code>findNote()</code>. It has “distance” as its parameter and returns the corresponding <code>Note</code> object, by iterating through the array and checking if the value is within the discrete range established. The function <code>displayLocalNote</code> also takes distance as parameters and it’s responsible for updating the text displayed by the board to the current note and for sending information to Processing through serial communication (for the solo and host board).</p>
+
+                        <img src="images/final-project/communication_diagram.png" class="image_size" alt="Communication Diagram">
+                        <div class="image_caption">
+                            <p>Communication diagram</p>
+                        </div>
+
+                        <p>To have the two boards communicate with each other through ESP-NOW, I started from the example code from Lab 3. Necessary adaptations included what happens <code>onReceive</code>, updating to match the message type for this project. The sender board code (<code>sender_final_project.ino</code>) does not expect to receive any information; it only sends sensor data to the host board: <code>esp_now_send(broadcastAddress, (uint8_t*)&amp;packet, sizeof(packet));</code></p>
+
+                        <p>The <code>packet</code> variable is a <code>DistancePacket</code> object:</p>
+
+                        <pre><code>struct DistancePacket {
+  long distance;
+};</code></pre>
+
+                        <p>I decided to use it to keep the code similar to Lab 3’s implementation and it is also more convenient in case it was decided that more information should be transmitted between ESP-NOW. This structure is also present in the code for the host board (<code>final_project.ino</code>), but it is used when describing the behaviour <code>onReceive</code>. Since I was adapting an existing code, I had to be careful to check if I had updated everywhere that was necessary, particularly variable naming. In the host’s <code>loop()</code>, it sends the information received from the sender to Processing, while its own sensor data is sent in <code>displayLocalNote()</code>.</p>
+
+                        <p>In Processing, the notes are mapped in a similar way, but through a <code>HashMap</code> with the note and corresponding frequency. We decided to leverage the available <code>processing.sound</code> library, which has <code>SinOsc</code>, to produce the notes rather than importing audio files. I drew from Lab5-6 experiments in the Digital Electronics Laboratory (Electric piano using Xilinx FPGAs) for this. Each ESP32 board has a specific <code>SinOsc</code> object (<code>sine1</code> and <code>sine2</code>), which plays the corresponding frequency based whether the serial communication preamped the distance sent with “1” or “2,” which is found in <code>handleSerialLine()</code>. On the Arduino code, before <code>Serial.print()</code> with the distance, each board has to declare “1” or “2” to identify which board is sending the information to Processing. This part of the code was done with assistance of Gemini Auto, through the prompt “Update my Processing code to distinguish ESP32 #1 and ESP32 #2 notes so both can play at the same time.”</p>
+
+                        <p>In this process, I discovered that I could drive two ESP32 boards simultaneously, each connected to a different USB-C entry to my computer. I just had to be careful to ensure that the correct code was linked to the correct port in Arduino (the sender code to the board chosen to be the sender, vice-versa), to keep testing consistency and not confusing.</p>
+
+                         <video class="module_video" width="600" controls loop preload="metadata">
                             <source src="videos/compressed_final_project.mp4" type="video/mp4">
                         </video>
                         <div class = "image_caption">
@@ -44,12 +108,14 @@
                         <p>The code is available here: <a href="https://github.com/jyu-ogawa/coms3930-final_project" target="_blank" rel="noopener noreferrer">GitHub Repo</a></p>
 
                         <h2>References</h2>
-                            <ul>
-                                <li><a href="https://us.macmillan.com/books/9781250375971/thehousekeeperandtheprofessor/" target="_blank" rel="noopener noreferrer">Macmillan Publishers – The Housekeeper and the Professor by Yoko Ogawa</a></li>
-                                <li><a href="https://web.stanford.edu/class/archive/cs/cs107/cs107.1224/lectures/02/IntegerRepresentations.html" target="_blank" rel="noopener noreferrer">Stanford CS107 – Integer Representations</a></li>
-                                <li><a href="https://opentdb.com/api_config.php" target="_blank" rel="noopener noreferrer">Open Trivia Database (OpenTDB)</a></li>
-                                <li><a href="https://github.com/tuan-karma/ESP32_WiFiClientSecure/tree/main" target="_blank" rel="noopener noreferrer">GitHub – ESP32 WiFiClientSecure Example</a></li>
-                            </ul>
+                        <ul>
+                            <li><a href="https://www.vibrationdata.com/piano.htm" target="_blank" rel="noopener noreferrer">Vibrationdata – Piano Frequencies</a></li>
+                            <li><a href="https://doc-tft-espi.readthedocs.io/tft_espi/colors/" target="_blank" rel="noopener noreferrer">TFT_eSPI Documentation – Colors</a></li>
+                            <li><a href="https://synthesiagame.com/" target="_blank" rel="noopener noreferrer">Synthesia</a></li>
+                            <li><a href="https://taiko.fandom.com/wiki/Don_Wada" target="_blank" rel="noopener noreferrer">Taiko no Tatsujin Wiki – Don Wada</a></li>
+                            <li><a href="https://www.bioee.ee.columbia.edu/courses/ee3082/pdf-docs/Lab5_handout_v2.pdf" target="_blank" rel="noopener noreferrer">Columbia EE3082 – Lab 5 Handout</a></li>
+                            <li><a href="https://processing.org/reference/libraries/sound/SinOsc.html" target="_blank" rel="noopener noreferrer">Processing Sound Library – SinOsc Reference</a></li>
+                        </ul>
                      </article>
                 </section>
             </main>
