@@ -1,18 +1,75 @@
 /* Global variables (standardized across the site) */
+@font-face {
+  font-family: Louise;
+  src: url(font/Louise/fonts/webfonts/Louise-Regular.woff2) format("woff2"),
+       url(font/Louise/fonts/webfonts/Louise-Regular.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Roman;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Roman.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Roman.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Bold;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Bold.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Bold.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Italic;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Italic.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Italic.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Light;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Light.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Light.woff) format("woff");
+}
+
+@font-face {
+  font-family: Compagnon-Medium;
+  src: url(font/compagnon-master/fonts/webfonts/Compagnon-Medium.woff2) format("woff2"),
+       url(font/compagnon-master/fonts/webfonts/Compagnon-Medium.woff) format("woff");
+}
+
+@font-face {
+  font-family: PaperMono-Regular;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Regular.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: PaperMono-ExtraLight;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-ExtraLight.woff2) format("woff2"),
+}
+
+@font-face {
+  font-family: PaperMono-Light;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Light.woff2) format("woff2"),
+}
+
+@font-face {
+  font-family: PaperMono-Bold;
+  src: url(font/paper-mono-v1.000/fonts/webfonts/PaperMono-Bold.woff2) format("woff2"),
+}
+
 :root {
   --primary-color: #99ccff ;
   --caption-color: #666;
   --highlight-color: rgb(169, 212, 255);
   --accent-color: #0A2443;
-  --font-family: monospace;
-  --body-font-family: Garamond, times new roman, sans-serif;
-  --primary-padding: 10px;
-  --secondary-padding: 5px;
-
-  /* Added color variables */
   --bg-colour: #ffffff;
   --text-colour: #111111;
   --pane-bg: #ffffff;
+
+  --font-family: Compagnon-Italic, Serif;
+  --body-font-family: PaperMono-Light, monospace, times, sans-serif;
+  --caption-font-family: PaperMono-ExtraLight, monospace, times, sans-serif;
+
+  --primary-padding: 10px;
+  --secondary-padding: 5px;
 }
 
 html {
@@ -57,18 +114,21 @@ nav{
   transition: min-height 320ms ease, padding 320ms ease;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  font-size: 0.8em;
+  font-family: var(--body-font-family);
 }
 
 .nav-left {
   display: flex;
   gap: 20px;
+  align-items: baseline;
 }
 
 .nav-modules { /* so that the modules are grouped tgt on the top right */
   display: flex;
   gap: 20px;
-  align-items: center;
+  align-items: baseline;
 }
 
 .nav-title {
@@ -83,6 +143,8 @@ nav{
   white-space: nowrap;
   pointer-events: none;
   transition: opacity 180ms ease, transform 320ms ease;
+  font-size: 1.3em;
+  font-family: var(--font-family);
 }
 
 header.is-compact nav {
@@ -166,7 +228,7 @@ h2{
 
 p{
   font-family: var(--body-font-family);
-  font-size: 1.2em;
+  font-size: 1em;
   padding-bottom: var(--secondary-padding);
   padding-right: 10%;
   color: var(--text-colour);
@@ -202,11 +264,14 @@ a:hover {
 #dark-mode-toggle {
     background: transparent;
     color: var(--primary-color);
-    font-family: var(--font-family);
+    font-family: var(--body-font-family);
+    font-size: 0.8em;
     cursor: pointer;
     /* border-radius: 4px; */
     /* border: 1px solid var(--primary-color); */
     transition: background-color 0.2s, color 0.2s;
+    border: 1px solid var(--primary-color);
+    opacity:0.8;
 }
 
 #dark-mode-toggle:hover {
@@ -238,14 +303,17 @@ a:hover {
   height: auto;
 }
 
-.image_caption {
+/* .image_caption {
   font-size: 0.9em;
-  color: var(--caption-color);
+  font-family: var(--caption-font-family);
   padding-left: var(--secondary-padding);
-}
+} */
 
 .image_caption p {
   padding-top: 0px;
+  font-size: 0.9em;
+  color: var(--caption-color);
+  font-family: var(--caption-font-family);
 }
 
 .right-pane .image_caption {
@@ -269,6 +337,10 @@ a:hover {
   padding: var(--secondary-padding);
   max-width: 95%;
   height: auto;
+}
+
+code {
+  color: var(--caption-color);
 }
 
 @media (min-width: 768px) {
