@@ -64,7 +64,7 @@
   --text-colour: #111111;
   --pane-bg: #ffffff;
 
-  --font-family: Compagnon-Italic, Serif;
+  --h-font-family: Compagnon-Italic, Serif;
   --body-font-family: PaperMono-Light, monospace, times, sans-serif;
   --caption-font-family: PaperMono-ExtraLight, monospace, times, sans-serif;
 
@@ -88,7 +88,7 @@ html {
 }
 
 body {
-  font-family: var(--font-family);
+  font-family: var(--body-font-family);
   /* margin: 0px; */
   overflow: auto;
   background-color: var(--bg-colour);
@@ -116,7 +116,6 @@ nav{
   justify-content: space-between;
   align-items: baseline;
   font-size: 0.8em;
-  font-family: var(--body-font-family);
 }
 
 .nav-left {
@@ -144,7 +143,7 @@ nav{
   pointer-events: none;
   transition: opacity 180ms ease, transform 320ms ease;
   font-size: 1.3em;
-  font-family: var(--font-family);
+  font-family: var(--h-font-family);
 }
 
 header.is-compact nav {
@@ -219,15 +218,16 @@ h1{
   transition: max-height 500ms ease, padding 320ms ease, margin 320ms ease, opacity 10ms ease,
   color 180ms ease, transform 500ms ease;
   color: var(--primary-color);
+  font-family: var(--h-font-family);
 }
 
 h2{
   padding-top: 0px;
   font-size: 2em;
+  font-family: var(--h-font-family);
 }
 
 p{
-  font-family: var(--body-font-family);
   font-size: 1em;
   padding-bottom: var(--secondary-padding);
   padding-right: 10%;
@@ -236,7 +236,7 @@ p{
 
 li{
   font-family: var(--body-font-family);
-  font-size: 1.1em;
+  font-size: 1em;
   color: var(--text-colour);
 }
 
