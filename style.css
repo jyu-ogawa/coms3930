@@ -229,7 +229,7 @@ h2{
 
 p{
   font-size: 1em;
-  padding-bottom: var(--secondary-padding);
+  padding-bottom: var(--primary-padding);
   padding-right: 10%;
   color: var(--text-colour);
 }
